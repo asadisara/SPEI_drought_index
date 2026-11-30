@@ -1,6 +1,6 @@
 # **LEVERAGING INTERPRETABLE MACHINE LEARNING FOR DROUGHT MONITORING IN THE CANARY ISLANDS: A DATA‑DRIVEN STUDY**
 
-A modular Python framework for engineering predictive features from SPEI‑based drought indicators, training machine learning models with chronological validation, quantifying prediction uncertainty, and generating interpretable drought forecasts across the Canary Islands. The workflow integrates Random Forest and XGBoost models with SHAP and LIME interpretability tools, producing transparent, data‑driven predictions of short‑term drought conditions.
+A modular Python framework for computing SPEI‑based drought indicators, engineering predictive features, training machine learning models with chronological validation, quantifying prediction uncertainty, and generating interpretable drought forecasts across the Canary Islands. The workflow integrates Random Forest and XGBoost models with SHAP and LIME interpretability tools, producing transparent, data‑driven predictions of short‑term drought conditions.
 
 ## Input data
 Input datasets can be freely downloaded [here](https://www.miteco.gob.es/ca/agua/temas/evaluacion-de-los-recursos-hidricos/evaluacion-recursos-hidricos-regimen-natural.html).
@@ -26,14 +26,14 @@ conda activate spei-env
 pip install -r requirements.txt
 ```
 
-## 3. Add your data
+## 3. Add your data (and optionally compute SPEI first)
 
 ```bash
 data/
     Date_tenerife_spei3.csv
 ```
 
-This repository does not include datasets, so the code will not run until you add your own CSV files (containing `Date` and `Average` columns). You can update `ISLAND_NAME`, `SPEI_SCALE`, `CUTOFF_DATE`, and `DATA_PATH` in `main.py` as needed.
+This repository does not include datasets, so the code will not run until you add your own CSV files. If you start from monthly precipitation and PET (`date`, `precip`, `pet`), you can first run `python spei_calculation.py` to compute `SPEI-3` and `SPEI-6` using the Log-Logistic (Fisk) distribution (following the R `SPEI` v1.8.1 methodology), then format the selected scale as `Date` and `Average` for `main.py`.
 
 ## 4. Run the full modelling pipeline
 
@@ -57,7 +57,7 @@ This executes:
 
 - global and local SHAP + LIME interpretability <br />
 
-- figure and table generation <br />
+- figure and table generation (additional multi-island figure scripts are provided in `figures/`) <br />
 
 All outputs will be saved automatically to:
 
