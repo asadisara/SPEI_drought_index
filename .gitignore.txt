@@ -4,10 +4,15 @@ data/
 # Ignore generated outputs
 output/
 
-# Ignore Python cache
+# Ignore Python cache & build artifacts
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
 
-# Ignore virtual environments
+# Ignore virtual & conda environments
 venv/
 .env/
+env/
